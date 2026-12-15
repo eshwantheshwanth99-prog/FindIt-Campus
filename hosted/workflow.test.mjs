@@ -56,3 +56,59 @@ await call('A',user+'dashboard/read','PATCH',{at:Date.now() },204)
 const second=await call('A','/classroom','POST')
 assert.equal((await call('A','/c/'+second.id+'/professor/api/reports?samples=false')).count,0)
 console.log('Classroom isolation, identity, uploads, matches, claims, CSV and recovery passed')
+
+// Fake Firebase account lookup only inside this test process. No test bypass is shipped.
+const config={BUCKET,FIREBASE_PROJECT_ID:'unit-findit',FIREBASE_WEB_KEY:'AIza'+'X'.repeat(35),FIREBASE_GOOGLE:'on',FIREBASE_GITHUB:'on'}
+const now=Math.floor(Date.now()/1000)
+const asToken=(sub,extra={})=>'header.'+Buffer.from(JSON.stringify({
+  aud:'unit-findit',iss:'https://securetoken.google.com/unit-findit',iat:now,auth_time:now,exp:now+3600,
+  sub,email:sub+'@example.test',email_verified:true,firebase:{sign_in_provider:'google.com'},...extra
+})).toString('base64url')+'.sig'
+const active=new Map()
+function account(id,provider,extra={},changes={}){
+  const token=asToken(id,{firebase:{sign_in_provider:provider},...extra})
+  active.set(token,{localId:id,email:id+'@example.test',emailVerified:true,...changes})
+  return token
+}
+const a=account('alpha','google.com'),b=account('beta','github.com'),p=account('teacher','password')
+const original=globalThis.fetch
+globalThis.fetch=async (url,opts)=>{
+  assert.equal(url,'https://identitytoolkit.googleapis.com/v1/accounts:lookup?key='+config.FIREBASE_WEB_KEY)
+  const verified=active.get(JSON.parse(opts.body).idToken)
+  return verified?Response.json({users:[verified]}):Response.json({error:'Bad token'},{status:400})
+}
+async function login(token,path='/',method='GET',data=undefined,expected=200,headers={}){
+  const origin='https://unit.test'
+  const response=await app.fetch(new Request(origin+path,{method,body:JSON.stringify(data),headers:{origin,...(token?{'X-FindIt-Token':token}:{}),...headers}}),config)
+  const body=await response.text()
+  assert.equal(response.status,expected,path+' '+body.slice(0,70))
+  return response.headers.get('content-type')?.includes('json')?JSON.parse(body):body
+}
+try{
+  const page=await login('')
+  assert.match(page,/Continue with Google/)
+  assert.match(page,/Continue with GitHub/)
+  assert.match(page,/Continue with email/)
+  assert.match(page,/Sign in with ChatGPT/)
+  for(const bad of ['bad',asToken('invented'),account('x','password',{email_verified:false}),account('y','github.com',{exp:now-1}),account('z','google.com',{aud:'alien'}),account('t','password',{}, {emailVerified:false}),account('r','password',{}, {validSince:now+5}),account('u','password',{}, {disabled:true})]){
+    await login(bad,user+'auth/me','GET',undefined,401,{'oai-authenticated-user-id':'teacher'})
+  }
+  const first=await login(p,'/classroom','POST')
+  assert.notEqual(first.id,id)
+  const base='/c/'+first.id+'/',student=base+'student/api/'
+  await login(a,base+'professor/api/auth/me','GET',undefined,403)
+  await login(b,student+'remember','POST',undefined,204)
+  assert.ok((await login(b)).includes('value="'+first.id+'"'))
+  assert.ok(!(await login(a)).includes(first.id))
+  const post=await login(a,student+'reports','POST',{...fields,type:'LOST'},201)
+  const [mine,theirs]=await Promise.all([a,b].map(token=>login(token,student+'reports?mine=true')))
+  assert.equal(mine.reports[0].id,post.id)
+  assert.equal(theirs.reports.length,0)
+  await login(a,student+'auth/logout','POST',undefined,204)
+  await login('',student+'auth/me','GET',undefined,401)
+  const signedAgain=account('alpha','google.com',{exp:now+3700})
+  assert.equal((await login(signedAgain,student+'reports?mine=true')).reports[0].id,post.id)
+  assert.equal((await login(account('teacher','password',{exp:now+3720}),'/classroom','POST')).id,first.id)
+  await login(a,student+'reports','POST',fields,403,{origin:'https://not-findit.test'})
+  console.log('Provider isolation, rejected identities, simultaneous sessions, last class and return sign-in passed')
+}finally{globalThis.fetch=original}

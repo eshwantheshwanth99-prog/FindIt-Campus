@@ -4,9 +4,9 @@ A student loses a black bag in the library. Someone finds a similar backpack. Ho
 
 I built FindIt Campus to explore that question in my backend development course. Students report items and compare possible matches. A professor checks a private ownership detail, reviews the claim and records the handover.
 
-**[Try the public classroom demo](https://findit-campus-kes-26.stoutcatkin128.chatgpt.site/)**
+**[Open FindIt Campus](https://findit-campus-kes-26.stoutcatkin128.chatgpt.site/)**
 
-Sign in with ChatGPT, choose **Professor**, open your classroom and copy its student link. Two different student accounts can use that link to try the steps below. Use fictional details and sample photos only. A classroom creator acts as the professor for that room. The demo does not verify university affiliation.
+Sign in with Google, verified email and password, or ChatGPT. To create a class, choose **Professor**, open your classroom and copy its student link. Two different student accounts can use that link to try the steps below. Use fictional details and sample photos only. A classroom creator acts as the professor for that room. FindIt does not verify university affiliation.
 
 ## How a bag gets back to its owner
 
@@ -54,8 +54,15 @@ Run `npm run study` to repeat five searches across 20 sample items. Adding locat
 | 6, 7 | Asynchronous photo storage, buffers and file or CSV streams in [photos.js](photos.js) and [desk.js](desk.js) |
 | 8–10 | Mongoose models, CRUD, queries and account checks in [mongo.js](mongo.js), [user.js](user.js), [report-store.js](report-store.js) and [accounts.js](accounts.js) |
 
-## Hosted demo and local application
+## Hosted and local applications
 
-The root directory contains the Node.js coursework. The [hosted version](hosted/worker/index.js) adapts the same classroom workflow to a Cloudflare Worker with ChatGPT sign-in and R2 storage. Accounts, uploads and databases stay separate. The live demo has a 250-report limit per classroom. The local app uses password-based accounts and processes uploaded images with Sharp.
+The root directory contains the Node.js coursework. The [hosted version](hosted/worker/index.js) adapts the same classroom workflow to a Cloudflare Worker with Firebase Authentication, ChatGPT sign-in and R2 storage. Accounts, uploads and databases stay separate. The live site has a 250-report limit per classroom. The local app uses password-based accounts and processes uploaded images with Sharp.
 
-Keep private proof, personal photos and real student information out of this demo. The sample screenshots show fictional reports.
+Keep private proof, personal photos and real student information off the public site. The sample screenshots show fictional reports.
+
+
+## Returning to your account
+
+Use the same account and provider when you come back. Firebase verifies your email before opening a classroom. Your most recent student class is saved against your account. Professor access remains tied to the original classroom owner. ChatGPT identities stay separate from Firebase, even for the same email. Using independent browser sessions allows different students to work at the same time.
+
+For the hosted Worker, configure FIREBASE_PROJECT_ID and FIREBASE_WEB_KEY from the Firebase web app, enable email and password authentication, and allow the exact site domain. Set FIREBASE_GOOGLE and FIREBASE_GITHUB to on only for enabled providers. Configure the GitHub client secret in Firebase only. Credentials and databases are excluded from this repository. Run `node hosted/workflow.test.mjs` to test the hosted logic with simulated identities and storage.
