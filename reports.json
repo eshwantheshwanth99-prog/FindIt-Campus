@@ -1,0 +1,202 @@
+[
+  {
+    "code": "F01",
+    "type": "FOUND",
+    "title": "Black scientific calculator",
+    "description": "Grey slide cover",
+    "categoryId": 1,
+    "locationId": 3,
+    "eventDate": "2026-11-29",
+    "status": "OPEN"
+  },
+  {
+    "code": "F02",
+    "type": "FOUND",
+    "title": "Blue steel bottle",
+    "description": "White band around the middle",
+    "categoryId": 2,
+    "locationId": 1,
+    "eventDate": "2026-11-28",
+    "status": "OPEN"
+  },
+  {
+    "code": "F03",
+    "type": "FOUND",
+    "title": "White earbud case",
+    "description": "Small round charging case",
+    "categoryId": 1,
+    "locationId": 4,
+    "eventDate": "2026-11-27",
+    "status": "OPEN"
+  },
+  {
+    "code": "F04",
+    "type": "FOUND",
+    "title": "Black scientific calculator",
+    "description": "Flat protective cover",
+    "categoryId": 1,
+    "locationId": 2,
+    "eventDate": "2026-11-26",
+    "status": "OPEN"
+  },
+  {
+    "code": "F05",
+    "type": "FOUND",
+    "title": "Blue steel bottle",
+    "description": "Wide mouth and a loop handle",
+    "categoryId": 2,
+    "locationId": 6,
+    "eventDate": "2026-11-25",
+    "status": "OPEN"
+  },
+  {
+    "code": "F06",
+    "type": "FOUND",
+    "title": "Pencil pouch",
+    "description": "Black fabric pouch",
+    "categoryId": 3,
+    "locationId": 1,
+    "eventDate": "2026-11-24",
+    "status": "OPEN"
+  },
+  {
+    "code": "F07",
+    "type": "FOUND",
+    "title": "Black reading glasses",
+    "description": "Rectangular frame in a plain case",
+    "categoryId": 4,
+    "locationId": 2,
+    "eventDate": "2026-11-23",
+    "status": "OPEN"
+  },
+  {
+    "code": "F08",
+    "type": "FOUND",
+    "title": "Blue steel bottle",
+    "description": "Dark flip top",
+    "categoryId": 2,
+    "locationId": 3,
+    "eventDate": "2026-11-22",
+    "status": "OPEN"
+  },
+  {
+    "code": "F09",
+    "type": "FOUND",
+    "title": "Black scientific calculator",
+    "description": "Two-line display",
+    "categoryId": 1,
+    "locationId": 4,
+    "eventDate": "2026-11-21",
+    "status": "OPEN"
+  },
+  {
+    "code": "F10",
+    "type": "FOUND",
+    "title": "Spiral notebook",
+    "description": "Green cover and lined paper",
+    "categoryId": 3,
+    "locationId": 6,
+    "eventDate": "2026-11-20",
+    "status": "OPEN"
+  },
+  {
+    "code": "F11",
+    "type": "FOUND",
+    "title": "Blue steel bottle",
+    "description": "Smooth surface and screw top",
+    "categoryId": 2,
+    "locationId": 2,
+    "eventDate": "2026-11-19",
+    "status": "OPEN"
+  },
+  {
+    "code": "F12",
+    "type": "FOUND",
+    "title": "USB cable",
+    "description": "Braided white charging cable",
+    "categoryId": 1,
+    "locationId": 3,
+    "eventDate": "2026-11-18",
+    "status": "OPEN"
+  },
+  {
+    "code": "F13",
+    "type": "FOUND",
+    "title": "Black scientific calculator",
+    "description": "Grey keys and removable lid",
+    "categoryId": 1,
+    "locationId": 5,
+    "eventDate": "2026-11-17",
+    "status": "OPEN"
+  },
+  {
+    "code": "F14",
+    "type": "FOUND",
+    "title": "Black scientific calculator",
+    "description": "Dark cover and a two-line display",
+    "categoryId": 1,
+    "locationId": 1,
+    "eventDate": "2026-11-16",
+    "status": "OPEN"
+  },
+  {
+    "code": "F15",
+    "type": "FOUND",
+    "title": "Silver key ring",
+    "description": "Two keys and a blue fob",
+    "categoryId": 4,
+    "locationId": 5,
+    "eventDate": "2026-11-15",
+    "status": "OPEN"
+  },
+  {
+    "code": "F16",
+    "type": "FOUND",
+    "title": "Graph book",
+    "description": "Red cover with square grid pages",
+    "categoryId": 3,
+    "locationId": 2,
+    "eventDate": "2026-11-14",
+    "status": "OPEN"
+  },
+  {
+    "code": "F17",
+    "type": "FOUND",
+    "title": "Blue steel bottle",
+    "description": "Silver lid and a carry loop",
+    "categoryId": 2,
+    "locationId": 4,
+    "eventDate": "2026-11-13",
+    "status": "OPEN"
+  },
+  {
+    "code": "F18",
+    "type": "FOUND",
+    "title": "White earbud case",
+    "description": "Oval case with a small LED",
+    "categoryId": 1,
+    "locationId": 1,
+    "eventDate": "2026-11-12",
+    "status": "OPEN"
+  },
+  {
+    "code": "F19",
+    "type": "FOUND",
+    "title": "Blue sports bag",
+    "description": "Single shoulder strap",
+    "categoryId": 4,
+    "locationId": 6,
+    "eventDate": "2026-11-11",
+    "status": "OPEN"
+  },
+  {
+    "code": "F20",
+    "type": "FOUND",
+    "title": "Black power bank",
+    "description": "Two USB ports",
+    "categoryId": 1,
+    "locationId": 5,
+    "eventDate": "2026-11-10",
+    "status": "OPEN"
+  }
+]

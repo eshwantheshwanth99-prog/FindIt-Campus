@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in | FindIt</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="icon" href="data:,">
+  <script src="/login.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <svg viewBox="0 0 36 40" width="31" height="35" aria-hidden="true">
+        <path fill="#234bdd" d="M18 39Q1 25 1 17A17 17 0 1 1 35 17Q35 25 18 39Z"/>
+        <path d="m11 17 5 5 9-10" fill="none" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      FindIt
+    </div>
+    <span class="subtitle">Campus lost &amp; found</span>
+  </header>
+  <main class="entry">
+    <section class="intro">
+      <svg viewBox="0 0 350 205" aria-hidden="true">
+        <path d="M0 108C16 177 135 203 119 126C102 47 58 172 202 175S330 105 345 72" fill="none" stroke="#a4bcff" stroke-width="3" stroke-dasharray="6 7"/>
+        <g transform="rotate(-12 178 95)">
+          <rect width="100" height="141" x="132" y="29" rx="15" fill="#142c8c"/>
+          <rect width="100" height="141" x="126" y="23" rx="15" fill="#f9fbff"/>
+          <rect width="76" height="29" x="138" y="36" rx="6" fill="#b9ccff"/>
+          <path d="M185 47h15m-23 9h23" stroke="#3754bf" stroke-width="3" stroke-linecap="round"/>
+          <g stroke="#87a7fb" stroke-width="15" stroke-linecap="round">
+            <path d="M147 83h1m21 0h1m-23 27h1m21 0h1m-23 27h1m21 0h1"/>
+          </g>
+          <rect x="190" y="75" width="23" height="17" rx="6" fill="#345ad3"/>
+          <rect x="190" y="101" width="23" height="45" rx="6" fill="#ffcb43"/>
+          <path d="M196 123h11m-5-6v12" stroke="#734512" stroke-linecap="round" stroke-width="2.5"/>
+        </g>
+        <g fill="#ffdb63">
+          <path d="M72 36l6 17 17 6-17 6-6 17-6-17-17-6 17-6zm207 67 5 16 16 5-16 5-5 16-5-16-16-5 16-5z"/>
+          <circle cx="272" cy="49" r="5"/><circle cx="45" cy="120" r="4"/>
+        </g>
+      </svg>
+      <h1>Find it together.</h1>
+      <p>Report a missing item, check possible matches and arrange a verified handover.</p>
+    </section>
+    <section class="account">
+      <div class="portal" role="group" aria-label="Select your role">
+        <button type="button" data-role="student" aria-pressed="true">Student</button>
+        <button type="button" data-role="professor" aria-pressed="false">Professor</button>
+      </div>
+      <h2 id="title">Student sign in</h2>
+      <p class="hint">Post reports and track your claims.</p>
+      <form id="credentials" method="post">
+        <label id="name-row" hidden>Name
+          <input type="text" name="name" autocomplete="name" placeholder="Your name" maxlength="60">
+        </label>
+        <label>Email
+          <input type="email" name="email" placeholder="student@example.test" autocomplete="email" maxlength="254" required>
+        </label>
+        <label>Password
+          <input type="password" name="password" placeholder="At least 8 characters" autocomplete="current-password" minlength="8" required>
+        </label>
+        <p role="status" id="message"></p>
+        <button class="go" id="submit" type="submit">Sign in</button>
+      </form>
+      <div class="switch"><span id="question">New to FindIt?</span> <button type="button" id="switch">Create account</button></div>
+    </section>
+  </main>
+</body>
+</html>

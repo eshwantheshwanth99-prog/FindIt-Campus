@@ -1,0 +1,29 @@
+{
+  "name": "findit-campus",
+  "version": "3.0.0",
+  "private": true,
+  "description": "FindIt Campus | Student reports and professor reviews",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node server.js --local",
+    "test": "node server.test.js --local",
+    "study": "node study.js",
+    "local": "node server.js --local",
+    "test:local": "node server.test.js --local",
+    "professor": "node professor.js --local",
+    "test:mongo": "node --test server.test.js",
+    "mongo": "node server.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cookie-parser": "^1.4.7",
+    "express": "^5.2.1",
+    "jsonwebtoken": "^9.0.3",
+    "mongodb-memory-server-core": "^12.0.0",
+    "mongoose": "^9.13.4",
+    "multer": "^2.5.0",
+    "sharp": "^0.35.6"
+  }
+}

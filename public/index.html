@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FindIt | Campus lost and found</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="icon" href="data:,">
+  <script src="/search.js" defer></script>
+</head>
+<body>
+  <header class="search-header">
+    <div class="logo">
+      <svg viewBox="0 0 36 40" width="31" height="35" aria-hidden="true">
+        <path fill="#234bdd" d="M18 39Q1 25 1 17A17 17 0 1 1 35 17Q35 25 18 39Z"/>
+        <path d="m11 17 5 5 9-10" fill="none" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      FindIt
+    </div>
+    <span class="subtitle">Campus lost &amp; found</span>
+    <span id="student"></span>
+    <button id="logout" type="button">Sign out</button>
+    <button type="button" id="new" class="primary" hidden disabled>+ Report item</button>
+  </header>
+  <main hidden>
+    <section id="desk">
+      <svg class="art" viewBox="0 0 280 120" aria-hidden="true">
+        <g fill="none" stroke="#a4c6ff" stroke-width="2.4" stroke-dasharray="5 6">
+          <path d="M2 72C32 113 142 46 83 31C41 21 64 95 163 75S226 55 279 91"/>
+        </g>
+        <g fill="none" transform="rotate(-15 158 55)" stroke-linecap="round">
+          <path d="M185 82l39 37" stroke="#132c89" stroke-width="21"/>
+          <path d="M185 78l39 37" stroke="#ffc94b" stroke-width="17"/>
+          <circle cx="154" cy="50" r="39" fill="#4168ed" stroke="#fff" stroke-width="9"/>
+          <path d="M132 49q1-17 19-21" stroke="#99caff" stroke-width="5"/>
+        </g>
+        <path d="M94 67l4 12 12 4-12 4-4 12-4-12-12-4 12-4zm134-52 4 13 12 4-12 4-4 13-4-13-12-4 12-4z" fill="#ffdb63"/>
+      </svg>
+      <div class="desk-head"><h1 id="desk-title">Student dashboard</h1>
+        <a id="csv" href="/api/admin/reports.csv" download hidden>Download CSV</a>
+      </div>
+      <p id="desk-info"></p>
+      <div id="stats"></div>
+    </section>
+    <nav aria-label="Report filters">
+      <button type="button" data-view="review" hidden>Review reports</button>
+      <button type="button" data-view="all" aria-pressed="true">All items</button>
+      <button type="button" data-view="LOST" aria-pressed="false">Lost</button>
+      <button type="button" data-view="FOUND" aria-pressed="false">Found</button>
+      <button type="button" data-view="mine" aria-pressed="false">My reports</button>
+      <button type="button" data-view="claims" aria-pressed="false">My claims</button>
+      <button type="button" data-view="matches">Matches</button>
+      <button type="button" data-view="alerts">Notifications</button>
+    </nav>
+    <section class="hero">
+      <form id="filters">
+        <label>Item or keyword
+          <input type="search" name="q" placeholder="Search title or description" maxlength="80" autocomplete="off">
+        </label>
+        <label>Location<select name="locationId"><option value="">All locations</option></select></label>
+        <label>Category<select name="categoryId"><option value="">All categories</option></select></label>
+        <button class="go" type="submit">Search</button>
+      </form>
+    </section>
+    <p id="notice" role="status"></p>
+    <div class="bar">
+      <h2 id="total" aria-live="polite">Loading items…</h2>
+      <button type="button" id="refresh">Refresh</button>
+      <button type="button" id="read" hidden>Mark all read</button>
+      <button id="clear" type="button">Clear filters</button>
+    </div>
+    <div id="reports"></div>
+    <template id="item">
+      <article>
+        <div class="summary">
+          <div class="labels"><span class="type"></span><span class="source"></span></div>
+          <h3></h3><p class="description"></p>
+        </div>
+        <div><b class="location"></b><p class="building"></p></div>
+        <div><time></time><p class="category"></p></div>
+        <code></code>
+        <div class="actions" hidden>
+          <button type="button" class="edit">Edit</button>
+          <button type="button" class="delete">Delete</button>
+        </div>
+      </article>
+    </template>
+    <footer>FindIt · Local classroom demo &nbsp; <button id="samples" type="button">Show sample items</button> &nbsp; <a href="/api/reports" target="_blank" rel="noopener" id="api">View API response <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 11 11 1 M2 1h9v9" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></a></footer>
+  </main>
+
+  <dialog id="editor" aria-labelledby="editor-title">
+    <h2 id="editor-title">Report an item</h2>
+    <p class="hint">A professor reviews new reports and edits before publication. Keep contact details and proof of ownership private.</p>
+    <form id="report-form">
+      <fieldset class="wide">
+        <legend>What happened?</legend>
+        <label><input type="radio" name="type" value="LOST" checked> I lost an item</label>
+        <label><input type="radio" name="type" value="FOUND"> I found an item</label>
+      </fieldset>
+      <label class="wide">Item name
+        <input name="title" required maxlength="80" placeholder="Black water bottle">
+      </label>
+      <label>Category<select required name="categoryId"><option value="">Choose category</option></select></label>
+      <label>Location<select required name="locationId"><option value="">Choose location</option></select></label>
+      <label class="wide">Date lost or found<input required type="date" name="eventDate"></label>
+      <label class="wide">Description
+        <textarea name="description" required maxlength="400" rows="3" placeholder="Describe the item in a few words."></textarea>
+      </label>
+      <label class="wide">Optional photo · JPEG or PNG, up to 5 MB
+        <input type="file" name="photo" accept="image/png,image/jpeg">
+      </label>
+      <label class="wide remove-photo" hidden><input type="checkbox" name="removePhoto" value="yes"> Remove existing photo</label>
+      <p class="wide problem"  role="alert"></p>
+      <div class="wide controls">
+        <button type="button" class="cancel">Cancel</button>
+        <button type="submit" id="save" class="primary">Post report</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="confirm" aria-labelledby="confirm-title">
+    <h2 id="confirm-title">Delete this report?</h2>
+    <p class="hint" id="delete-detail"></p>
+    <p class="problem" role="alert"></p>
+    <div class="controls">
+      <button type="button" class="cancel" autofocus>Cancel</button>
+      <button type="button" class="primary" id="remove">Delete report</button>
+    </div>
+  </dialog>
+  <dialog id="claim-box" aria-labelledby="claim-title">
+    <h2 id="claim-title">Claim an item</h2>
+    <p class="hint">Describe a detail missing from the public report. Only professors can read your answer. Leave out passwords and ID numbers.</p>
+    <form id="claim-form">
+      <label class="wide">Private ownership detail
+        <textarea name="proof" required minlength="5" maxlength="400" placeholder="Describe a hidden mark or something inside."></textarea>
+      </label>
+      <p class="wide problem" role="alert"></p>
+      <div class="wide controls">
+        <button type="button" class="cancel">Cancel</button>
+        <button type="submit" class="primary">Submit claim</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="decision" aria-labelledby="decision-title">
+    <h2 id="decision-title"></h2><p id="decision-text" class="hint"></p>
+    <label class="reason">Reason for the student
+      <textarea name="reason" required minlength="3" maxlength="300" placeholder="Explain your decision without revealing private details."></textarea>
+    </label>
+    <p class="problem" role="alert"></p>
+    <div class="controls">
+      <button type="button" class="cancel" autofocus>Cancel</button>
+      <button class="primary" id="decide" type="button">Confirm</button>
+    </div>
+  </dialog>
+  <dialog id="recover" aria-labelledby="recover-title">
+    <h2 id="recover-title">Got your item back?</h2>
+    <p id="recover-text" class="hint"></p><p class="problem" role="alert"></p>
+    <div class="controls">
+      <button type="button" class="cancel" autofocus>Cancel</button>
+      <button type="button" class="primary" id="recovered">Confirm recovery</button>
+    </div>
+  </dialog>
+</body>
+</html>
