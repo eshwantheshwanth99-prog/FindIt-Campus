@@ -6,7 +6,7 @@ I built FindIt Campus to explore that question in my backend development course.
 
 **[Open FindIt Campus](https://findit-campus-kes-26.stoutcatkin128.chatgpt.site/)**
 
-Sign in with Google, verified email and password, or ChatGPT. To create a class, choose **Professor**, open your classroom and copy its student link. Two different student accounts can use that link to try the steps below. Use fictional details and sample photos only. A classroom creator acts as the professor for that room. FindIt does not verify university affiliation.
+Sign in with Google, GitHub, verified email and password, or ChatGPT. To create a class, choose **Professor**, open your classroom and copy its student link. Two different student accounts can use that link to try the steps below. Use fictional details and sample photos only. A classroom creator acts as the professor for that room. FindIt does not verify university affiliation.
 
 ## How a bag gets back to its owner
 
