@@ -31,10 +31,10 @@ async function firebaseUser(token,config){
   if(config.github)providers.push('github.com')
   if(!providers.includes(claims.firebase?.sign_in_provider))return null
   const response=await fetch('https://identitytoolkit.googleapis.com/v1/accounts:lookup?key='+config.apiKey,{
-    method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({idToken:token}),redirect:'error'
+    method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({idToken:token}),redirect:'manual'
   })
   if(response.status===400||response.status===401)return null
-  if(!response.ok)throw Error('Identity provider unavailable')
+  if(!response.ok){console.error('Firebase verification HTTP',response.status);throw Error('Identity provider unavailable')}
   const account=(await response.json()).users?.[0]
   if(!account?.localId||account.localId!==claims.sub||account.disabled||account.tenantId||
     account.emailVerified!==true||account.email!==claims.email||Number(account.validSince||0)>claims.auth_time)return null
@@ -104,7 +104,7 @@ async function handle(request,env){
   const token=request.headers.get('X-FindIt-Token')
   let verified
   if(token!==null){
-    try{verified=await firebaseUser(token,config)}catch{return err('Unable to check your account. Retry shortly.',503)}
+    try{verified=await firebaseUser(token,config)}catch(e){console.error('Account verification failed',e.name);return err('Unable to check your account. Retry shortly.',503)}
     if(!verified)return err('Verify your email and sign in again.',401)
   }
   const id=verified?.id||request.headers.get('oai-authenticated-user-id')
